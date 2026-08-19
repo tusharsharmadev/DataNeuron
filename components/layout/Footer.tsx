@@ -36,14 +36,14 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/50 dark:bg-ink/50" role="contentinfo">
+    <footer className="border-t border-border bg-surface-2 dark:bg-surface-1" role="contentinfo">
       <div className="container-dn py-12 lg:py-16">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4" aria-label="DataNeuron Home">
               <svg
-                className="h-8 w-8 text-ink dark:text-white"
+                className="h-8 w-8 text-ink dark:text-white transition-transform duration-200 hover:scale-[1.02]"
                 viewBox="0 0 32 32"
                 fill="none"
                 aria-hidden="true"
@@ -57,26 +57,29 @@ export function Footer() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="font-heading font-semibold text-xl text-ink dark:text-white">
+              <span className="font-heading font-semibold text-xl text-ink dark:text-white tracking-tight">
                 DataNeuron
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground max-w-xs">
+            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
               The fastest way for ML engineers to go from raw private data to a deployed AI — no infrastructure code required.
             </p>
           </div>
 
           {/* Platform */}
           <nav aria-label="Platform links">
-            <h3 className="font-semibold text-ink dark:text-white mb-4">Platform</h3>
-            <ul className="space-y-3">
+            <h3 className="font-semibold text-ink dark:text-white mb-4 tracking-tight">Platform</h3>
+            <ul className="space-y-2.5">
               {footerLinks.Platform.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-0.5 inline-flex items-center gap-1.5"
                   >
                     {link.name}
+                    <svg className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -85,15 +88,18 @@ export function Footer() {
 
           {/* Solutions */}
           <nav aria-label="Solutions links">
-            <h3 className="font-semibold text-ink dark:text-white mb-4">Solutions</h3>
-            <ul className="space-y-3">
+            <h3 className="font-semibold text-ink dark:text-white mb-4 tracking-tight">Solutions</h3>
+            <ul className="space-y-2.5">
               {footerLinks.Solutions.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-0.5 inline-flex items-center gap-1.5"
                   >
                     {link.name}
+                    <svg className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -102,15 +108,18 @@ export function Footer() {
 
           {/* Resources */}
           <nav aria-label="Resources links">
-            <h3 className="font-semibold text-ink dark:text-white mb-4">Resources</h3>
-            <ul className="space-y-3">
+            <h3 className="font-semibold text-ink dark:text-white mb-4 tracking-tight">Resources</h3>
+            <ul className="space-y-2.5">
               {footerLinks.Resources.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-0.5 inline-flex items-center gap-1.5"
                   >
                     {link.name}
+                    <svg className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -119,15 +128,18 @@ export function Footer() {
 
           {/* Company */}
           <nav aria-label="Company links">
-            <h3 className="font-semibold text-ink dark:text-white mb-4">Company</h3>
-            <ul className="space-y-3">
+            <h3 className="font-semibold text-ink dark:text-white mb-4 tracking-tight">Company</h3>
+            <ul className="space-y-2.5">
               {footerLinks.Company.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-0.5 inline-flex items-center gap-1.5"
                   >
                     {link.name}
+                    <svg className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -145,7 +157,7 @@ export function Footer() {
               <a
                 key={social.name}
                 href={social.href}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-muted-foreground hover:text-primary transition-colors duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-full p-1"
                 aria-label={social.name}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -12,15 +12,15 @@ export default function ResourcesCaseStudiesPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-primary/5 to-white dark:from-primary/10 dark:to-ink">
+      <section className="relative section-py-lg bg-gradient-to-b from-primary/5 to-white dark:from-primary/10 dark:to-ink">
         <div className="container-dn">
           <ScrollReveal direction="up" distance={30} duration={0.8} delay={0.1}>
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-ink dark:text-white mb-6 tracking-tight max-w-4xl">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-ink dark:text-white mb-6 tracking-tight max-w-4xl text-balance">
               Case Studies
             </h1>
           </ScrollReveal>
           <ScrollReveal direction="up" distance={30} duration={0.8} delay={0.2}>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl leading-relaxed text-pretty">
               Real deployments: D2C retailer cut support escalations with LLM routing; public sector agency scaled policy-grounded RAG without retraining.
             </p>
           </ScrollReveal>
@@ -28,16 +28,16 @@ export default function ResourcesCaseStudiesPage() {
       </section>
 
       {/* Case Studies Grid */}
-      <section className="py-20 sm:py-24 lg:py-28 bg-white dark:bg-ink">
+      <section className="section-py-lg bg-white dark:bg-ink">
         <div className="container-dn">
-          <StaggerReveal stagger={0.1} direction="up" distance={30} duration={0.6}>
+          <StaggerReveal stagger={0.08} direction="up" distance={24} duration={0.55}>
             <div className="grid md:grid-cols-2 gap-8">
               {resourcesCaseStudiesContent.caseStudies.map((cs, index) => (
                 <article
                   key={index}
-                  className="group p-7 sm:p-8 rounded-xl border border-border bg-background transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:-translate-y-1 focus-within:ring-2 focus-within:ring-primary/20 focus-within:ring-offset-2"
+                  className="group card-base p-7 sm:p-8 card-hover card-focus"
                 >
-                  <h2 className="font-heading text-lg sm:text-xl font-semibold text-ink dark:text-white mb-3 group-hover:text-primary transition-colors">
+                  <h2 className="font-heading text-lg sm:text-xl font-semibold text-ink dark:text-white mb-3 group-hover:text-primary transition-colors tracking-tight">
                     <Link href={`/resources/case-studies/${cs.slug}`}>
                       {cs.title}
                     </Link>
