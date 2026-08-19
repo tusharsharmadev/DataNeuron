@@ -13,14 +13,14 @@ const footerLinks = {
     { name: "NetApp", href: "/partners/netapp" },
   ],
   Solutions: [
-    { name: "Customer Support & CX", href: "/solutions/customer-support-cx" },
+    { name: "Customer Support & CX", href: "/solutions/customer-support" },
     { name: "Public Sector", href: "/solutions/public-sector" },
     { name: "Legal & Compliance", href: "/solutions/legal-compliance" },
-    { name: "Financial Services", href: "/solutions/financial-services-insurance" },
+    { name: "Financial Services", href: "/solutions/financial-services" },
   ],
   Resources: [
     { name: "Blog", href: "/resources/blog" },
-    { name: "Case Studies", href: "/resources/case-studies/d2c-retailer-support-automation" },
+    { name: "Case Studies", href: "/resources/case-studies" },
   ],
   Company: [
     { name: "About", href: "/company/about" },

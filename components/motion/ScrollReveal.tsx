@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from "@/lib/animation";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -28,14 +25,16 @@ export function ScrollReveal({
   trigger,
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const prefersReducedMotionRef = useRef(false);
 
   useEffect(() => {
     const element = elementRef.current;
-    const triggerElement = trigger ?? triggerRef.current ?? element;
+    const triggerElement = trigger ?? element;
     if (!element || !triggerElement) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    prefersReducedMotionRef.current = prefersReducedMotion;
     if (prefersReducedMotion) {
       gsap.set(element, { opacity: 1, y: 0, x: 0 });
       return;
@@ -59,7 +58,7 @@ export function ScrollReveal({
 
     gsap.set(element, initialProps);
 
-    const scrollTrigger = ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: triggerElement,
       start: "top 85%",
       end: "bottom 15%",
@@ -82,8 +81,13 @@ export function ScrollReveal({
       once,
     });
 
+    scrollTriggerRef.current = st;
+
     return () => {
-      scrollTrigger.kill();
+      if (scrollTriggerRef.current) {
+        scrollTriggerRef.current.kill();
+        scrollTriggerRef.current = null;
+      }
       gsap.set(element, { opacity: 1, y: 0, x: 0 });
     };
   }, [direction, distance, duration, delay, once, trigger]);
@@ -111,6 +115,7 @@ export function StaggerReveal({
   once = true,
 }: StaggerRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -141,7 +146,7 @@ export function StaggerReveal({
 
     gsap.set(childElements, initialProps);
 
-    const scrollTrigger = ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: container,
       start: "top 85%",
       onEnter: () => {
@@ -163,8 +168,13 @@ export function StaggerReveal({
       once,
     });
 
+    scrollTriggerRef.current = st;
+
     return () => {
-      scrollTrigger.kill();
+      if (scrollTriggerRef.current) {
+        scrollTriggerRef.current.kill();
+        scrollTriggerRef.current = null;
+      }
       gsap.set(childElements, { opacity: 1, y: 0, x: 0 });
     };
   }, [stagger, direction, distance, duration, once]);

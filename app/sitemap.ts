@@ -9,10 +9,10 @@ const routes = [
   "/platform/toolbook",
   "/platform/multi-agent-systems",
   "/partners/netapp",
-  "/solutions/customer-support-cx",
+  "/solutions/customer-support",
   "/solutions/public-sector",
   "/solutions/legal-compliance",
-  "/solutions/financial-services-insurance",
+  "/solutions/financial-services",
   "/resources/blog",
   "/resources/blog/rag-vs-fine-tuning-vs-multi-agent",
   "/resources/blog/netapp-flexclone-llm-pipeline",
@@ -22,12 +22,11 @@ const routes = [
   "/resources/blog/mcp-agent-orchestration",
   "/resources/blog/model-distillation-cost-savings",
   "/resources/blog/versioning-backbone-llm-deployment",
+  "/resources/case-studies",
   "/resources/case-studies/d2c-retailer-support-automation",
   "/resources/case-studies/public-sector-policy-rag",
   "/company/about",
   "/company/contact",
-  "/sandbox",
-  "/demo",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

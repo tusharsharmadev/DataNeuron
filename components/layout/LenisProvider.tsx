@@ -1,14 +1,30 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ScrollTrigger } from "@/lib/animation";
+import { usePathname } from "next/navigation";
 
 export function LenisProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
+  const isInitializedRef = useRef(false);
+
+  const refreshScrollTrigger = useCallback(() => {
+    // Allow time for DOM to stabilize after navigation
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    });
+  }, []);
+
+  // Refresh ScrollTrigger on route change (after initial mount)
+  useEffect(() => {
+    if (isInitializedRef.current) {
+      refreshScrollTrigger();
+    }
+  }, [pathname, refreshScrollTrigger]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -45,12 +61,17 @@ export function LenisProvider({ children }: Readonly<{ children: React.ReactNode
 
     requestAnimationFrame(raf);
 
+    // Initial refresh after Lenis is initialized
+    refreshScrollTrigger();
+    isInitializedRef.current = true;
+
     return () => {
       lenis.off("scroll", ScrollTrigger.update);
       ScrollTrigger.scrollerProxy(document.body);
       lenis.destroy();
+      lenisRef.current = null;
     };
-  }, []);
+  }, [refreshScrollTrigger]);
 
   return <>{children}</>;
 }

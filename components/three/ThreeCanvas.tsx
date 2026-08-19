@@ -2,11 +2,8 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useRef, useEffect, useState, useMemo } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as THREE from "three";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ScrollTrigger } from "@/lib/animation";
 
 interface ThreeCanvasProps {
   children: React.ReactNode;
@@ -247,9 +244,25 @@ interface ThreeHeroProps {
 
 export function ThreeHero({ className = "" }: ThreeHeroProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [prefersReducedMotion] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false
-  );
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window !== "undefined") {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    return false;
+  });
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+
+  // Listen for reduced motion preference changes
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const handler = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
 
   useEffect(() => {
     const st = ScrollTrigger.create({
@@ -262,7 +275,14 @@ export function ThreeHero({ className = "" }: ThreeHeroProps) {
       },
     });
 
-    return () => st.kill();
+    scrollTriggerRef.current = st;
+
+    return () => {
+      if (scrollTriggerRef.current) {
+        scrollTriggerRef.current.kill();
+        scrollTriggerRef.current = null;
+      }
+    };
   }, []);
 
   return (
