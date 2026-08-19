@@ -219,10 +219,10 @@ export function Header() {
                           key={child.name}
                           href={child.href}
                           className={cn(
-                            "flex flex-col gap-0.5 px-3 py-2.5 rounded-lg text-sm transition-colors",
+                            "relative flex flex-col gap-0.5 px-3 py-2.5 rounded-lg text-sm transition-colors duration-200 after:absolute after:bottom-1.5 after:left-3 after:right-3 after:h-[1px] after:bg-primary after:scale-x-0 after:origin-center after:transition-transform after:duration-200",
                             getChildActiveState(child)
-                              ? "text-primary bg-primary/5"
-                              : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                              ? "text-primary bg-primary/5 after:scale-x-100"
+                              : "text-muted-foreground hover:text-foreground hover:after:scale-x-100"
                           )}
                           role="menuitem"
                           onClick={() => {
